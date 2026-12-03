@@ -1,5 +1,5 @@
 {
- "count": 13,
+ "count": 14,
  "items": [
   {
    "name": "way-back-home-1",
@@ -199,6 +199,20 @@
     "许巍",
     "Eb调",
     "蓝莲花吉他谱_许巍_Eb调原版指弹谱-谱全了"
+   ]
+  },
+  {
+   "name": "蜡笔小新",
+   "title": "蜡笔小新",
+   "artist": "",
+   "key": "",
+   "file": "assets/蜡笔小新.JPG",
+   "ext": "jpg",
+   "kind": "image",
+   "size": 64988,
+   "tags": [
+    "蜡笔小新",
+    "蜡笔小新"
    ]
   }
  ]
