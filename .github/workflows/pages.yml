@@ -1,0 +1,55 @@
+# 部署（工作流住在 dev）
+#
+# 代码在 dev；构建产物发布到 gh-pages 分支；GitHub Pages 从 gh-pages 发布。
+# master 只有一份 README，没有任何工作流。
+#
+# 触发：push 到 dev、手动 workflow_dispatch。
+name: Deploy guitar to GitHub Pages
+
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 生成 manifest 与 dist/
+        run: python3 scripts/build.py
+
+      - name: 发布到 gh-pages 分支
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          cd dist
+          git init -q
+          git config user.name "guitar-bot"
+          git config user.email "guitar-bot@users.noreply.github.com"
+          # 孤儿单提交 + 强推：内容恰好是本轮 dist/，历史恒为 1 个提交
+          git checkout -q --orphan gh-pages
+          git add -A
+          git commit -qm "pages: ${GITHUB_SHA:0:7} $(date -u +%FT%TZ)"
+          for i in 1 2 3; do
+            if git push -f "$REMOTE" HEAD:gh-pages; then break; fi
+            echo "::warning::推送 gh-pages 失败（第 $i 次），10 秒后重试"
+            sleep 10
+          done
+          echo "已发布 $(git rev-parse --short HEAD) → gh-pages"
