@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>吉他谱</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>吉他谱</h1>
+  <div class="bar">
+    <input id="q" type="search" placeholder="搜索曲名、歌手、调式，例如 蓝莲花 / 许巍 / C调" autocomplete="off" autofocus>
+    <select id="kind">
+      <option value="">全部</option>
+      <option value="pdf">PDF 谱</option>
+      <option value="image">图片谱</option>
+    </select>
+    <span id="count" class="count"></span>
+  </div>
+</header>
+
+<main id="grid"></main>
+
+<footer><span id="empty" hidden>没有匹配的曲谱</span></footer>
+<script src="app.js"></script>
+</body>
+</html>
